@@ -1,4 +1,12 @@
-# Dataset sources
+# Dataset Sources
 
-- Titanic, Tips, Diamonds and Planets: examples loaded via `seaborn.load_dataset`; upstream collection: https://github.com/mwaskom/seaborn-data. Internet access or a cached dataset is required.
-- Google Play Store CSVs: local course materials. Original publisher, exact version and redistribution permissions are not yet verified. Confirm the source and licence before further distribution. The user reviews CSV is present but is not used in the inspected analysis notebook.
+I kept the datasets outside this repository so the notebooks remain focused on the code and analysis.
+
+| Data | Source | Expected local file |
+| --- | --- | --- |
+| Google Play Store apps | [Google Play Store Apps — Kaggle](https://www.kaggle.com/datasets/lava18/google-play-store-apps) | `eda&feature_engineering/googleplaystore.csv` |
+| Seaborn example datasets (Titanic, Tips, Diamonds, Planets) | [seaborn-data](https://github.com/mwaskom/seaborn-data) | Loaded with `sns.load_dataset(...)`; no local file required |
+
+Download the Google Play Store dataset and place `googleplaystore.csv` in the folder shown above before running that notebook. The unused `googleplaystore_user_reviews.csv` was omitted.
+
+The original Google Play Store CSV matches the dataset's published column structure, but I have not verified a version checksum. The source's download and reuse terms apply.
