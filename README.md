@@ -1,36 +1,45 @@
 # Data Preprocessing & Feature Engineering
 
-**Guided data preprocessing coursework & practical notebooks** · Python · pandas · NumPy · scikit-learn
+**Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn**
 
-This repository collects the exercises I practiced while learning to prepare tabular data for machine learning, including missing-value handling, outlier detection, scaling and categorical transformations.
+A collection of **guided, hands-on exercises** covering common tabular data preprocessing and feature engineering techniques. These notebooks document practical coursework, not independent production pipelines.
 
-**Scope and ownership:** These are guided learning exercises, not independent production pipelines.
+## What I practiced
 
-## Topics and study notebooks
+- **Missing data:** inspecting missing-value patterns, basic deletion and imputation, visualizations.
+- **Outliers:** IQR-based approaches, capping and Local Outlier Factor (LOF).
+- **Feature preparation:** standardization, normalization, categorical transformations and group-based imputation.
+- **Applied case study:** cleaning and exploring a Google Play Store dataset, including inconsistent values and data type conversion.
 
-| Notebook | Focus |
+## Notebook index
+
+| Topic | Notebook |
 | --- | --- |
-| [Missing data visualization](missing_data_visualization.ipynb) | Missing-value patterns |
-| [Quick missing data solutions](missing_data_quick_solution.ipynb) | Basic imputation methods |
-| [Estimated value assignment](estimated_value_assignment.ipynb) | Legacy KNN and EM imputation |
-| [Outliers](outliers.ipynb) | IQR and Local Outlier Factor |
-| [Data standardization](data_standardization.ipynb) | Scaling and normalization |
-| [Variable transformations](variable_transformations.ipynb) | Categorical transformations |
-| [Categorical value assignment](value_assignment_for_categorical_variables.ipynb) | Categorical imputation |
-| [Group-based value assignment](value_assignment_in_categorical_variable_breakdown.ipynb) | Group-based imputation |
-| [Google Play Store](eda%26feature_engineering/eda%26feature_engineering.ipynb) | Data cleaning, size-unit conversion and exploratory analysis |
+| Missing-data visualization | [Open](missing_data_visualization.ipynb) |
+| Missing-data treatment | [Open](missing_data_quick_solution.ipynb) |
+| KNN and EM imputation (legacy) | [Open](estimated_value_assignment.ipynb) |
+| Outlier detection and treatment | [Open](outliers.ipynb) |
+| Standardization and normalization | [Open](data_standardization.ipynb) |
+| Variable transformations | [Open](variable_transformations.ipynb) |
+| Categorical-value imputation | [Open](value_assignment_for_categorical_variables.ipynb) |
+| Group-based imputation | [Open](value_assignment_in_categorical_variable_breakdown.ipynb) |
+| Google Play Store cleaning and analysis | [Open](eda%26feature_engineering/eda%26feature_engineering.ipynb) |
 
-## Getting started
+## Run locally
 
-1. Create and activate a Python virtual environment.
-2. Install dependencies: `python -m pip install -r requirements.txt`.
-3. Open Jupyter: `python -m jupyter notebook`.
-4. Run notebooks from their own directories.
+```bash
+python -m venv .venv
+# Activate the environment, then:
+python -m pip install -r requirements.txt
+python -m jupyter notebook
+```
 
-### Legacy imputation exercise
+Open the desired notebook and run cells in order. Some exercises use Seaborn's example datasets and may need internet access or cached files. Run the Google Play Store notebook from its own directory so relative CSV paths resolve.
 
-The estimated-value notebook also requires `ycimpute`. It contains a temporary compatibility workaround for the removed NumPy alias `np.infty`. A separate legacy environment can be created using `requirements-legacy.txt` to avoid changing dependencies for other notebooks. The legacy dependency set is not a tested lockfile.
+**Legacy exercise:** `estimated_value_assignment.ipynb` uses `ycimpute` and a NumPy compatibility workaround; see `requirements-legacy.txt`. That separate dependency list is not a tested lockfile.
 
-## Data and reproducibility
+## Data and limitations
 
-The notebooks were run locally during the cleanup using Python 3.12. Compatibility with other environments is not guaranteed. See [DATA_SOURCES.md](DATA_SOURCES.md) for dataset information and provenance limitations.
+The Google Play Store CSVs came with local study materials; their exact sources and redistribution permissions are **not independently verified**. The user reviews file is included but unused by the inspected Google Play Store notebook. See [DATA_SOURCES.md](DATA_SOURCES.md).
+
+These exercises compare preprocessing methods. They are not end-to-end, leakage-safe production pipelines.
